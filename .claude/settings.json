@@ -1,0 +1,32 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "failIfUnavailable": true,
+    "ask": ["Bash(dangerouslyDisableSandbox:true)"],
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [".env"],
+      "denyWrite": [
+        "./docker-compose.yml",
+        "./.claude/settings.json",
+        "./.claude/settings.local.json",
+        "./.mcp.json",
+        "./.git/hooks/"
+      ]
+    },
+    "excludedCommands": ["docker ps *", "docker logs *"]
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Edit(./docker-compose.yml)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Edit(./.mcp.json)",
+      "Edit(./.git/hooks/**)"
+    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "ask": ["Bash(docker run *)", "Bash(docker rm *)"]
+  }
+}
