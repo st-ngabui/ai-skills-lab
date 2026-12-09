@@ -4,6 +4,7 @@ ARG TZ
 ENV TZ="$TZ"
 
 ARG CLAUDE_CODE_VERSION=latest
+ARG PLAYWRIGHT_VERSION=1.65.2
 
 # Install basic development tools and iptables/ipset
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -83,6 +84,20 @@ RUN sh -c "$(wget -O- https://github.com/deluan/zsh-in-docker/releases/download/
 # Install Claude
 RUN npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}
 
+# Install pnpm
+ARG PNPM_VERSION=10
+RUN npm install -g pnpm@${PNPM_VERSION}
+
+RUN mkdir -p /home/node/.pnpm-store /home/node/.cache/ms-playwright && \
+  pnpm config set store-dir /home/node/.pnpm-store --global
+
+RUN npx -y playwright@${PLAYWRIGHT_VERSION} install chromium
+
+USER root
+
+RUN npx -y playwright@${PLAYWRIGHT_VERSION} install-deps chromium
+
+USER node
 
 # Copy and set up firewall script
 COPY init-firewall.sh /usr/local/bin/

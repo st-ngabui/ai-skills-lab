@@ -40,6 +40,8 @@
   },
   "remoteUser": "node",
   "mounts": [
+    "source=pnpm-store,target=/home/node/.pnpm-store,type=volume",
+    "source=playwright-browsers,target=/home/node/.cache/ms-playwright,type=volume",
     "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
     "source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume"
   ],
