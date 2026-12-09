@@ -28,7 +28,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   vim \
   bubblewrap \
   socat \
+  locales \
+  && sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen && locale-gen \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Default locale (fixes "setlocale: LC_ALL: cannot change locale")
+ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 
 # Ensure default node user has access to /usr/local/share
 RUN mkdir -p /usr/local/share/npm-global && \
