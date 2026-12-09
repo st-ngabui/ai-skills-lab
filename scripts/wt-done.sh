@@ -99,7 +99,14 @@ merged_into() {
 }
 
 if [ "$BRANCH_EXISTS" = true ]; then
-  if merged_into "$TARGET" || merged_into "origin/$TARGET"; then
+  # Commit the branch started at (recorded by wt-new; absent for older/reused branches)
+  START="$(git config --get "branch.$BRANCH.wtStart" || true)"
+  if [ -n "$START" ] && [ "$(git rev-parse "$BRANCH")" = "$START" ]; then
+    # Still at its starting commit: nothing was committed, so nothing to merge
+    # or lose. Checked first because such a branch also looks "merged".
+    echo "Branch $BRANCH has no commits of its own (never worked on); deleting it."
+    git branch -D "$BRANCH"
+  elif merged_into "$TARGET" || merged_into "origin/$TARGET"; then
     echo "Branch $BRANCH is merged into $TARGET."
     # Merge already verified above; -D because -d compares against the
     # upstream/HEAD, which does not recognise squash merges.

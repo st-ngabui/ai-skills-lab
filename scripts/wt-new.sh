@@ -22,14 +22,28 @@ if [ -e "$DIR" ]; then
   exit 1
 fi
 
-# Pick the first free port slot, based on ports already used by other worktrees
-USED_PORTS="$(cat .worktrees/*/.env 2>/dev/null | sed -n 's/^PORT=//p' || true)"
+# Is something listening on this port right now? (any process, not only worktrees)
+# Uses bash's /dev/tcp: the connection succeeds only if a server accepts it.
+port_in_use() {
+  (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null
+}
+
+# Pick the first free port slot: skip ports assigned to other worktrees
+# (even if not running) and ports currently in use by any process
+USED_PORTS="$(cat .worktrees/*/.env 2>/dev/null | sed -n 's/^\(MOCK_\)\{0,1\}PORT=//p' || true)"
 SLOT=""
 for n in $(seq 1 50); do
-  if ! grep -qx "$((4200 + n))" <<<"$USED_PORTS"; then
-    SLOT="$n"
-    break
+  p=$((4200 + n))
+  m=$((3100 + n))
+  if grep -qx -e "$p" -e "$m" <<<"$USED_PORTS"; then
+    continue
   fi
+  if port_in_use "$p" || port_in_use "$m"; then
+    echo "Slot $n skipped: port $p or $m is in use by another process." >&2
+    continue
+  fi
+  SLOT="$n"
+  break
 done
 if [ -z "$SLOT" ]; then
   echo "No free port slot (1-50)." >&2
@@ -51,6 +65,9 @@ else
   # Remember the base so wt-done can check the merge against the right branch
   # (stored in .git/config; git removes it when the branch is deleted)
   git config "branch.$BRANCH.wtBase" "$BASE"
+  # ...and the commit it started at, so wt-done can tell "no commits yet"
+  # apart from "merged" (an empty branch is trivially an ancestor of its base)
+  git config "branch.$BRANCH.wtStart" "$(git rev-parse "$BRANCH")"
   BRANCH_INFO="$BRANCH (new, from $BASE)"
 fi
 
