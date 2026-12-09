@@ -5,6 +5,7 @@
     "failIfUnavailable": true,
     "ask": ["Bash(dangerouslyDisableSandbox:true)"],
     "allowUnsandboxedCommands": false,
+    "enableWeakerNestedSandbox": true,
     "filesystem": {
       "denyRead": [".env"],
       "denyWrite": [
