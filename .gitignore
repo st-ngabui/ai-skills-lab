@@ -51,3 +51,8 @@ Thumbs.db
 
 # Claude settings local
 .claude/settings.local.json
+
+.pnpm-store/
+
+# Mock db
+/mock/db.json

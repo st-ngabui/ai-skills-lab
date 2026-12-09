@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Tanaka Taro",
+      "email": "tanaka@example.com",
+      "role": "admin",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Suzuki Hanako",
+      "email": "suzuki@example.com",
+      "role": "viewer",
+      "status": "inactive"
+    }
+  ]
+}
