@@ -1,6 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 
+// Inside a task worktree, never fall back to the main ports: with
+// reuseExistingServer the tests would silently run against another task's server.
+if (process.cwd().includes('/.worktrees/') && (!process.env.PORT || !process.env.MOCK_PORT)) {
+  throw new Error('PORT/MOCK_PORT missing from this worktree .env (run pnpm wt:new to create it).');
+}
+
 const port = process.env.PORT || '4200';
 const mockPort = process.env.MOCK_PORT || '3000';
 

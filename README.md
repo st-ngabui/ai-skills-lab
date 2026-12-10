@@ -57,3 +57,8 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Parallel tasks with worktrees
+
+Run each task in its own git worktree with its own dependencies, build cache and ports:
+`pnpm wt:new <branch>`, `pnpm wt:ls`, `pnpm wt:done <branch>`. See [docs/worktree](docs/worktree/README.md).
