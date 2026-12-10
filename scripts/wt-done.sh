@@ -50,6 +50,34 @@ if ! git rev-parse --verify --quiet "$TARGET" >/dev/null &&
 fi
 
 # --- Worktree ---------------------------------------------------------------
+# Stop the mock/dev servers of a worktree, using the PIDs wt-new saved in .wt/
+# Is any process of the group led by $1 still alive? The leader (pnpm) can exit
+# before its children (ng serve, esbuild), which would keep holding the port.
+group_alive() {
+  kill -0 -- "-$1" 2>/dev/null || kill -0 "$1" 2>/dev/null
+}
+
+stop_servers() {
+  local dir="$1" pidfile pid i
+  for pidfile in "$dir"/.wt/*.pid; do
+    [ -f "$pidfile" ] || continue
+    pid="$(cat "$pidfile")"
+    if [ -n "$pid" ] && group_alive "$pid"; then
+      # Negative PID = the whole process group (pnpm, ng serve, esbuild, ...)
+      kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
+      for i in $(seq 1 10); do
+        group_alive "$pid" || break
+        sleep 1
+      done
+      if group_alive "$pid"; then
+        kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null || true
+      fi
+      echo "Stopped $(basename "$pidfile" .pid) server (pid $pid)"
+    fi
+    rm -f "$pidfile"
+  done
+}
+
 if [ -d "$DIR" ]; then
   # Refuse to discard uncommitted work unless --force is given
   # (ignored files like .env and node_modules do not count)
@@ -59,6 +87,9 @@ if [ -d "$DIR" ]; then
     echo "Commit/push them first, or re-run with --force to discard." >&2
     exit 1
   fi
+
+  # Stop the servers wt-new started (each leads its own process group)
+  stop_servers "$DIR"
 
   # Remove the worktree folder and its metadata
   if [ "$FORCE" = "--force" ]; then
