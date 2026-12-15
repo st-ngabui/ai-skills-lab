@@ -14,9 +14,11 @@
     "build:nocache": "CI=true ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint",
+    "lint": "ng lint --max-warnings 0",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.e2e.json --noEmit",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test --watch=false"
   },
   "private": true,
   "packageManager": "pnpm@10.24.0",
