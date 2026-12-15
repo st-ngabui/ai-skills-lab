@@ -62,6 +62,13 @@ RUN ARCH=$(dpkg --print-architecture) && \
   sudo dpkg -i "git-delta_${GIT_DELTA_VERSION}_${ARCH}.deb" && \
   rm "git-delta_${GIT_DELTA_VERSION}_${ARCH}.deb"
 
+# Secret scanner for the pre-commit hook (lefthook.yml). Same version as CI.
+ARG GITLEAKS_VERSION=8.30.1
+RUN ARCH=$(dpkg --print-architecture) && \
+  case "$ARCH" in amd64) GL_ARCH=x64 ;; arm64) GL_ARCH=arm64 ;; *) echo "Unsupported arch: $ARCH" && exit 1 ;; esac && \
+  wget -qO- "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${GL_ARCH}.tar.gz" | \
+  tar -xz -C /usr/local/bin gitleaks
+
 # Set up non-root user
 USER node
 

@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "prepare": "lefthook install",
     "start": "sh ./scripts/dev.sh",
     "mock": "sh ./scripts/mock.sh",
     "wt:new": "bash ./scripts/wt-new.sh",
@@ -47,6 +48,7 @@
     "eslint-config-prettier": "^10.1.8",
     "jsdom": "^28.0.0",
     "json-server": "1.0.0-beta.15",
+    "lefthook": "^2.3.3",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.12",
