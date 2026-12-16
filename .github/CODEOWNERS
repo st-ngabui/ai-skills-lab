@@ -1,0 +1,32 @@
+# Files that set the rules for code checks.
+# The main-protection ruleset requires a code owner's approval for any PR that changes them.
+# A line with several owners needs one approval from any of them, and an author cannot
+# approve their own PR, so with two owners each one reviews the other's changes.
+# Owners must have write access to the repo, or GitHub ignores them.
+
+# Lint, type, format, test and runtime config
+/eslint.config.js                @st-ngabui
+/tsconfig*.json                  @st-ngabui
+/.prettierrc                     @st-ngabui
+/.prettierignore                 @st-ngabui
+/.editorconfig                   @st-ngabui
+/angular.json                    @st-ngabui
+/playwright.config.ts            @st-ngabui
+/package.json                    @st-ngabui
+/pnpm-workspace.yaml             @st-ngabui
+
+# Ignore files of the security scanners (files may not exist yet)
+/.semgrepignore                  @st-ngabui
+/.gitleaks.toml                  @st-ngabui
+/.gitleaksignore                 @st-ngabui
+/osv-scanner.toml                @st-ngabui
+
+# Agent hooks, git hooks, CI, dev container (sandbox and gitleaks install)
+/.claude/                        @st-ngabui
+/lefthook.yml                    @st-ngabui
+/.github/                        @st-ngabui
+/.devcontainer/                  @st-ngabui
+
+# Instructions that steer the agents
+/CLAUDE.md                       @st-ngabui
+/AGENTS.md                       @st-ngabui

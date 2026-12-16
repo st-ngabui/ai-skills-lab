@@ -3,3 +3,6 @@ onlyBuiltDependencies:
   - esbuild
   - lmdb
   - msgpackr-extract
+ignoredBuiltDependencies:
+  # Git hooks are installed by the "prepare" script instead.
+  - lefthook
