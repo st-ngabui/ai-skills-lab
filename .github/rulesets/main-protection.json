@@ -33,6 +33,7 @@
           { "context": "typecheck", "integration_id": 15368 },
           { "context": "test", "integration_id": 15368 },
           { "context": "build", "integration_id": 15368 },
+          { "context": "e2e", "integration_id": 15368 },
           { "context": "gitleaks", "integration_id": 15368 },
           { "context": "semgrep", "integration_id": 15368 },
           { "context": "dependency-review", "integration_id": 15368 }
